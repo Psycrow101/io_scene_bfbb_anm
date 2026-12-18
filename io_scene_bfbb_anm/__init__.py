@@ -47,7 +47,11 @@ class ImportBFBBAnm(bpy.types.Operator, ImportHelper):
         default=30.0,
     )
 
-    files: CollectionProperty(type=bpy.types.PropertyGroup)
+    # Blender 5.0 requires the proper OperatorFileListElement type for the file list
+    if bpy.app.version >= (5, 0, 0):
+        files: CollectionProperty(type=bpy.types.OperatorFileListElement)
+    else:
+        files: CollectionProperty(type=bpy.types.PropertyGroup)
 
     def execute(self, context):
         from . import import_bfbb_anm
